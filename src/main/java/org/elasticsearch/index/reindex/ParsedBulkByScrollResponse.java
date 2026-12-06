@@ -11,7 +11,6 @@ package org.elasticsearch.index.reindex;
 import org.elasticsearch.ElasticsearchException;
 import org.elasticsearch.ElasticsearchParseException;
 import org.elasticsearch.action.bulk.BulkItemResponse.Failure;
-import org.elasticsearch.index.reindex.ScrollableHitSource.SearchFailure;
 import org.elasticsearch.rest.RestStatus;
 import org.elasticsearch.xcontent.ObjectParser;
 import org.elasticsearch.xcontent.ParseField;
@@ -63,7 +62,7 @@ public class ParsedBulkByScrollResponse {
                 parser.skipChildren();
             } else if (token == Token.START_OBJECT) {
                 switch (name) {
-                    case SearchFailure.REASON_FIELD -> searchExc = ElasticsearchException.fromXContent(parser);
+                    case PaginatedSearchFailure.REASON_FIELD -> searchExc = ElasticsearchException.fromXContent(parser);
                     case Failure.CAUSE_FIELD -> bulkExc = ElasticsearchException.fromXContent(parser);
                     default -> parser.skipChildren();
                 }
@@ -72,12 +71,12 @@ public class ParsedBulkByScrollResponse {
                     // This field is the same as SearchFailure.index
                     case Failure.INDEX_FIELD -> index = parser.text();
                     case Failure.ID_FIELD -> id = parser.text();
-                    case SearchFailure.NODE_FIELD -> nodeId = parser.text();
+                    case PaginatedSearchFailure.NODE_FIELD -> nodeId = parser.text();
                 }
             } else if (token == Token.VALUE_NUMBER) {
                 switch (name) {
                     case Failure.STATUS_FIELD -> status = parser.intValue();
-                    case SearchFailure.SHARD_FIELD -> shardId = parser.intValue();
+                    case PaginatedSearchFailure.SHARD_FIELD -> shardId = parser.intValue();
                 }
             }
         }
@@ -85,9 +84,9 @@ public class ParsedBulkByScrollResponse {
             return new Failure(index, id, bulkExc, RestStatus.fromCode(status));
         } else if (searchExc != null) {
             if (status == null) {
-                return new SearchFailure(searchExc, index, shardId, nodeId);
+                return new PaginatedSearchFailure(searchExc, index, shardId, nodeId);
             } else {
-                return new SearchFailure(searchExc, index, shardId, nodeId, RestStatus.fromCode(status));
+                return new PaginatedSearchFailure(searchExc, index, shardId, nodeId, RestStatus.fromCode(status));
             }
         } else {
             throw new ElasticsearchParseException("failed to parse failures array. At least one of {reason,cause} must be present");

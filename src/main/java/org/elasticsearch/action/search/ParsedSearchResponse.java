@@ -154,7 +154,8 @@ public class ParsedSearchResponse {
                 tookInMillis,
                 failures.toArray(ShardSearchFailure.EMPTY_ARRAY),
                 clusters,
-                Objects.nonNull(searchContextId) ? new BytesArray(searchContextId) : null
+                Objects.nonNull(searchContextId) ? new BytesArray(searchContextId) : null,
+                null
         ));
     }
 
@@ -332,7 +333,8 @@ public class ParsedSearchResponse {
                     failedShardsFinal,
                     failures,
                     tookTimeValue,
-                    timedOut
+                    timedOut,
+                    clusterName.isEmpty() ? SearchResponse.LOCAL_CLUSTER_NAME_REPRESENTATION : null
             );
         }
     }
