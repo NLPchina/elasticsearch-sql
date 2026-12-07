@@ -155,6 +155,7 @@ public class ParsedSearchResponse {
                 failures.toArray(ShardSearchFailure.EMPTY_ARRAY),
                 clusters,
                 Objects.nonNull(searchContextId) ? new BytesArray(searchContextId) : null,
+                null,
                 null
         ));
     }

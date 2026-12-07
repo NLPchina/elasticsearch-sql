@@ -10,9 +10,11 @@ package org.elasticsearch.search;
 
 import org.apache.lucene.search.TotalHits;
 import org.apache.lucene.search.TotalHits.Relation;
+import org.elasticsearch.core.RefCounted;
 import org.elasticsearch.xcontent.XContentParser;
 
 import java.io.IOException;
+import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -20,6 +22,19 @@ import static org.elasticsearch.common.xcontent.XContentParserUtils.ensureExpect
 import static org.elasticsearch.search.SearchHits.parseTotalHitsFragment;
 
 public final class ParsedSearchHits {
+
+    private static final Field REF_COUNTED_FIELD;
+
+    static {
+        try {
+            REF_COUNTED_FIELD = SearchHits.class.getDeclaredField("refCounted");
+            if (!REF_COUNTED_FIELD.isAccessible()) {
+                REF_COUNTED_FIELD.setAccessible(true);
+            }
+        } catch (NoSuchFieldException e) {
+            throw new IllegalStateException(e);
+        }
+    }
 
     public static SearchHits fromXContent(XContentParser parser) throws IOException {
         if (parser.currentToken() != XContentParser.Token.START_OBJECT) {
@@ -62,6 +77,16 @@ public final class ParsedSearchHits {
                 }
             }
         }
-        return SearchHits.unpooled(hits.toArray(SearchHits.EMPTY), totalHits, maxScore);
+        return unpooled(hits.toArray(SearchHits.EMPTY), totalHits, maxScore);
+    }
+
+    public static SearchHits unpooled(SearchHit[] hits, TotalHits totalHits, float maxScore) {
+        SearchHits searchHits = new SearchHits(hits, totalHits, maxScore);
+        try {
+            REF_COUNTED_FIELD.set(searchHits, RefCounted.ALWAYS_REFERENCED);
+        } catch (IllegalAccessException e) {
+            throw new IllegalStateException(e);
+        }
+        return searchHits;
     }
 }

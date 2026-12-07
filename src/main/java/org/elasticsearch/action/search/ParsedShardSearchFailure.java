@@ -42,9 +42,9 @@ public class ParsedShardSearchFailure {
                 if (ShardSearchFailure.SHARD_FIELD.equals(currentFieldName)) {
                     shardId = parser.intValue();
                 } else if (ShardSearchFailure.INDEX_FIELD.equals(currentFieldName)) {
-                    String[] split = RemoteClusterAware.splitIndexName(parser.text());
-                    clusterAlias = split[0];
-                    indexName = split[1];
+                    RemoteClusterAware.QualifiedIndexExpression qualifiedIndexExpression = RemoteClusterAware.splitIndexName(parser.text());
+                    clusterAlias = qualifiedIndexExpression.clusterAlias();
+                    indexName = qualifiedIndexExpression.indexExpression();
                 } else if (ShardSearchFailure.NODE_FIELD.equals(currentFieldName)) {
                     nodeId = parser.text();
                 } else {

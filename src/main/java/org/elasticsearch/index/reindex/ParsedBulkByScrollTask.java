@@ -54,32 +54,32 @@ public class ParsedBulkByScrollTask {
                 a -> new Tuple<>(((Long) a[0]), (Long) a[1])
         );
         static {
-            RETRIES_PARSER.declareLong(constructorArg(), new ParseField(BulkByScrollTask.Status.RETRIES_BULK_FIELD));
-            RETRIES_PARSER.declareLong(constructorArg(), new ParseField(BulkByScrollTask.Status.RETRIES_SEARCH_FIELD));
+            RETRIES_PARSER.declareLong(constructorArg(), new ParseField(BulkByPaginatedSearchTask.Status.RETRIES_BULK_FIELD));
+            RETRIES_PARSER.declareLong(constructorArg(), new ParseField(BulkByPaginatedSearchTask.Status.RETRIES_SEARCH_FIELD));
         }
 
-        public static void declareFields(ObjectParser<? extends BulkByScrollTask.StatusBuilder, Void> parser) {
-            parser.declareInt(BulkByScrollTask.StatusBuilder::setSliceId, new ParseField(BulkByScrollTask.Status.SLICE_ID_FIELD));
-            parser.declareLong(BulkByScrollTask.StatusBuilder::setTotal, new ParseField(BulkByScrollTask.Status.TOTAL_FIELD));
-            parser.declareLong(BulkByScrollTask.StatusBuilder::setUpdated, new ParseField(BulkByScrollTask.Status.UPDATED_FIELD));
-            parser.declareLong(BulkByScrollTask.StatusBuilder::setCreated, new ParseField(BulkByScrollTask.Status.CREATED_FIELD));
-            parser.declareLong(BulkByScrollTask.StatusBuilder::setDeleted, new ParseField(BulkByScrollTask.Status.DELETED_FIELD));
-            parser.declareInt(BulkByScrollTask.StatusBuilder::setBatches, new ParseField(BulkByScrollTask.Status.BATCHES_FIELD));
-            parser.declareLong(BulkByScrollTask.StatusBuilder::setVersionConflicts, new ParseField(BulkByScrollTask.Status.VERSION_CONFLICTS_FIELD));
-            parser.declareLong(BulkByScrollTask.StatusBuilder::setNoops, new ParseField(BulkByScrollTask.Status.NOOPS_FIELD));
-            parser.declareObject(BulkByScrollTask.StatusBuilder::setRetries, RETRIES_PARSER, new ParseField(BulkByScrollTask.Status.RETRIES_FIELD));
-            parser.declareLong(BulkByScrollTask.StatusBuilder::setThrottled, new ParseField(BulkByScrollTask.Status.THROTTLED_RAW_FIELD));
-            parser.declareFloat(BulkByScrollTask.StatusBuilder::setRequestsPerSecond, new ParseField(BulkByScrollTask.Status.REQUESTS_PER_SEC_FIELD));
-            parser.declareString(BulkByScrollTask.StatusBuilder::setReasonCancelled, new ParseField(BulkByScrollTask.Status.CANCELED_FIELD));
-            parser.declareLong(BulkByScrollTask.StatusBuilder::setThrottledUntil, new ParseField(BulkByScrollTask.Status.THROTTLED_UNTIL_RAW_FIELD));
+        public static void declareFields(ObjectParser<? extends BulkByPaginatedSearchTask.StatusBuilder, Void> parser) {
+            parser.declareInt(BulkByPaginatedSearchTask.StatusBuilder::setSliceId, new ParseField(BulkByPaginatedSearchTask.Status.SLICE_ID_FIELD));
+            parser.declareLong(BulkByPaginatedSearchTask.StatusBuilder::setTotal, new ParseField(BulkByPaginatedSearchTask.Status.TOTAL_FIELD));
+            parser.declareLong(BulkByPaginatedSearchTask.StatusBuilder::setUpdated, new ParseField(BulkByPaginatedSearchTask.Status.UPDATED_FIELD));
+            parser.declareLong(BulkByPaginatedSearchTask.StatusBuilder::setCreated, new ParseField(BulkByPaginatedSearchTask.Status.CREATED_FIELD));
+            parser.declareLong(BulkByPaginatedSearchTask.StatusBuilder::setDeleted, new ParseField(BulkByPaginatedSearchTask.Status.DELETED_FIELD));
+            parser.declareInt(BulkByPaginatedSearchTask.StatusBuilder::setBatches, new ParseField(BulkByPaginatedSearchTask.Status.BATCHES_FIELD));
+            parser.declareLong(BulkByPaginatedSearchTask.StatusBuilder::setVersionConflicts, new ParseField(BulkByPaginatedSearchTask.Status.VERSION_CONFLICTS_FIELD));
+            parser.declareLong(BulkByPaginatedSearchTask.StatusBuilder::setNoops, new ParseField(BulkByPaginatedSearchTask.Status.NOOPS_FIELD));
+            parser.declareObject(BulkByPaginatedSearchTask.StatusBuilder::setRetries, RETRIES_PARSER, new ParseField(BulkByPaginatedSearchTask.Status.RETRIES_FIELD));
+            parser.declareLong(BulkByPaginatedSearchTask.StatusBuilder::setThrottled, new ParseField(BulkByPaginatedSearchTask.Status.THROTTLED_RAW_FIELD));
+            parser.declareFloat(BulkByPaginatedSearchTask.StatusBuilder::setRequestsPerSecond, new ParseField(BulkByPaginatedSearchTask.Status.REQUESTS_PER_SEC_FIELD));
+            parser.declareString(BulkByPaginatedSearchTask.StatusBuilder::setReasonCancelled, new ParseField(BulkByPaginatedSearchTask.Status.CANCELED_FIELD));
+            parser.declareLong(BulkByPaginatedSearchTask.StatusBuilder::setThrottledUntil, new ParseField(BulkByPaginatedSearchTask.Status.THROTTLED_UNTIL_RAW_FIELD));
             parser.declareObjectArray(
-                    BulkByScrollTask.StatusBuilder::setSliceStatuses,
+                    BulkByPaginatedSearchTask.StatusBuilder::setSliceStatuses,
                     (p, c) -> ParsedStatusOrException.fromXContent(p),
-                    new ParseField(BulkByScrollTask.Status.SLICES_FIELD)
+                    new ParseField(BulkByPaginatedSearchTask.Status.SLICES_FIELD)
             );
         }
 
-        public static BulkByScrollTask.Status fromXContent(XContentParser parser) throws IOException {
+        public static BulkByPaginatedSearchTask.Status fromXContent(XContentParser parser) throws IOException {
             XContentParser.Token token;
             if (parser.currentToken() == Token.START_OBJECT) {
                 token = parser.nextToken();
@@ -92,22 +92,22 @@ public class ParsedBulkByScrollTask {
             return innerFromXContent(parser);
         }
 
-        public static BulkByScrollTask.Status innerFromXContent(XContentParser parser) throws IOException {
+        public static BulkByPaginatedSearchTask.Status innerFromXContent(XContentParser parser) throws IOException {
             Token token = parser.currentToken();
             String fieldName = parser.currentName();
             ensureExpectedToken(XContentParser.Token.FIELD_NAME, token, parser);
-            BulkByScrollTask.StatusBuilder builder = new BulkByScrollTask.StatusBuilder();
+            BulkByPaginatedSearchTask.StatusBuilder builder = new BulkByPaginatedSearchTask.StatusBuilder();
             while ((token = parser.nextToken()) != Token.END_OBJECT) {
                 if (token == Token.FIELD_NAME) {
                     fieldName = parser.currentName();
                 } else if (token == Token.START_OBJECT) {
-                    if (fieldName.equals(BulkByScrollTask.Status.RETRIES_FIELD)) {
+                    if (fieldName.equals(BulkByPaginatedSearchTask.Status.RETRIES_FIELD)) {
                         builder.setRetries(ParsedStatus.RETRIES_PARSER.parse(parser, null));
                     } else {
                         parser.skipChildren();
                     }
                 } else if (token == Token.START_ARRAY) {
-                    if (fieldName.equals(BulkByScrollTask.Status.SLICES_FIELD)) {
+                    if (fieldName.equals(BulkByPaginatedSearchTask.Status.SLICES_FIELD)) {
                         while ((token = parser.nextToken()) != Token.END_ARRAY) {
                             builder.addToSliceStatuses(ParsedStatusOrException.fromXContent(parser));
                         }
@@ -116,18 +116,18 @@ public class ParsedBulkByScrollTask {
                     }
                 } else { // else if it is a value
                     switch (fieldName) {
-                        case BulkByScrollTask.Status.SLICE_ID_FIELD -> builder.setSliceId(parser.intValue());
-                        case BulkByScrollTask.Status.TOTAL_FIELD -> builder.setTotal(parser.longValue());
-                        case BulkByScrollTask.Status.UPDATED_FIELD -> builder.setUpdated(parser.longValue());
-                        case BulkByScrollTask.Status.CREATED_FIELD -> builder.setCreated(parser.longValue());
-                        case BulkByScrollTask.Status.DELETED_FIELD -> builder.setDeleted(parser.longValue());
-                        case BulkByScrollTask.Status.BATCHES_FIELD -> builder.setBatches(parser.intValue());
-                        case BulkByScrollTask.Status.VERSION_CONFLICTS_FIELD -> builder.setVersionConflicts(parser.longValue());
-                        case BulkByScrollTask.Status.NOOPS_FIELD -> builder.setNoops(parser.longValue());
-                        case BulkByScrollTask.Status.THROTTLED_RAW_FIELD -> builder.setThrottled(parser.longValue());
-                        case BulkByScrollTask.Status.REQUESTS_PER_SEC_FIELD -> builder.setRequestsPerSecond(parser.floatValue());
-                        case BulkByScrollTask.Status.CANCELED_FIELD -> builder.setReasonCancelled(parser.text());
-                        case BulkByScrollTask.Status.THROTTLED_UNTIL_RAW_FIELD -> builder.setThrottledUntil(parser.longValue());
+                        case BulkByPaginatedSearchTask.Status.SLICE_ID_FIELD -> builder.setSliceId(parser.intValue());
+                        case BulkByPaginatedSearchTask.Status.TOTAL_FIELD -> builder.setTotal(parser.longValue());
+                        case BulkByPaginatedSearchTask.Status.UPDATED_FIELD -> builder.setUpdated(parser.longValue());
+                        case BulkByPaginatedSearchTask.Status.CREATED_FIELD -> builder.setCreated(parser.longValue());
+                        case BulkByPaginatedSearchTask.Status.DELETED_FIELD -> builder.setDeleted(parser.longValue());
+                        case BulkByPaginatedSearchTask.Status.BATCHES_FIELD -> builder.setBatches(parser.intValue());
+                        case BulkByPaginatedSearchTask.Status.VERSION_CONFLICTS_FIELD -> builder.setVersionConflicts(parser.longValue());
+                        case BulkByPaginatedSearchTask.Status.NOOPS_FIELD -> builder.setNoops(parser.longValue());
+                        case BulkByPaginatedSearchTask.Status.THROTTLED_RAW_FIELD -> builder.setThrottled(parser.longValue());
+                        case BulkByPaginatedSearchTask.Status.REQUESTS_PER_SEC_FIELD -> builder.setRequestsPerSecond(parser.floatValue());
+                        case BulkByPaginatedSearchTask.Status.CANCELED_FIELD -> builder.setReasonCancelled(parser.text());
+                        case BulkByPaginatedSearchTask.Status.THROTTLED_UNTIL_RAW_FIELD -> builder.setThrottledUntil(parser.longValue());
                     }
                 }
             }
@@ -148,7 +148,7 @@ public class ParsedBulkByScrollTask {
          * was an instance of exception and the {@link Status#FIELDS_SET} is the set of fields expected when the
          * serialized object was an instance of Status.
          */
-        public static BulkByScrollTask.StatusOrException fromXContent(XContentParser parser) throws IOException {
+        public static BulkByPaginatedSearchTask.StatusOrException fromXContent(XContentParser parser) throws IOException {
             XContentParser.Token token = parser.currentToken();
             if (token == null) {
                 token = parser.nextToken();
@@ -164,10 +164,10 @@ public class ParsedBulkByScrollTask {
                     ensureExpectedToken(Token.FIELD_NAME, token, parser);
                     String fieldName = parser.currentName();
                     // weird way to ignore unknown tokens
-                    if (BulkByScrollTask.Status.FIELDS_SET.contains(fieldName)) {
-                        return new BulkByScrollTask.StatusOrException(ParsedStatus.innerFromXContent(parser));
-                    } else if (BulkByScrollTask.StatusOrException.EXPECTED_EXCEPTION_FIELDS.contains(fieldName)) {
-                        return new BulkByScrollTask.StatusOrException(ElasticsearchException.innerFromXContent(parser, false));
+                    if (BulkByPaginatedSearchTask.Status.FIELDS_SET.contains(fieldName)) {
+                        return new BulkByPaginatedSearchTask.StatusOrException(ParsedStatus.innerFromXContent(parser));
+                    } else if (BulkByPaginatedSearchTask.StatusOrException.EXPECTED_EXCEPTION_FIELDS.contains(fieldName)) {
+                        return new BulkByPaginatedSearchTask.StatusOrException(ElasticsearchException.innerFromXContent(parser, false));
                     } else {
                         // Ignore unknown tokens
                         token = parser.nextToken();

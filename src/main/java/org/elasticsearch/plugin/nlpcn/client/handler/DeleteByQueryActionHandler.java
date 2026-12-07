@@ -11,7 +11,7 @@ import jakarta.json.stream.JsonParser;
 import org.elasticsearch.action.search.SearchRequest;
 import org.elasticsearch.action.support.ActiveShardCount;
 import org.elasticsearch.common.Strings;
-import org.elasticsearch.index.reindex.BulkByScrollResponse;
+import org.elasticsearch.index.reindex.BulkByPaginatedSearchResponse;
 import org.elasticsearch.index.reindex.DeleteByQueryAction;
 import org.elasticsearch.index.reindex.ParsedBulkByScrollResponse;
 
@@ -29,7 +29,7 @@ import java.util.Optional;
  * @version V1.0
  * @since 2024-08-04 22:29
  */
-public class DeleteByQueryActionHandler extends ActionHandler<org.elasticsearch.index.reindex.DeleteByQueryRequest, DeleteByQueryRequest, DeleteByQueryResponse, BulkByScrollResponse> {
+public class DeleteByQueryActionHandler extends ActionHandler<org.elasticsearch.index.reindex.DeleteByQueryRequest, DeleteByQueryRequest, DeleteByQueryResponse, BulkByPaginatedSearchResponse> {
 
     public DeleteByQueryActionHandler(ElasticsearchClient client) {
         super(client);
@@ -84,7 +84,7 @@ public class DeleteByQueryActionHandler extends ActionHandler<org.elasticsearch.
     }
 
     @Override
-    protected BulkByScrollResponse convertResponse(DeleteByQueryResponse deleteByQueryResponse) throws IOException {
+    protected BulkByPaginatedSearchResponse convertResponse(DeleteByQueryResponse deleteByQueryResponse) throws IOException {
         return parseJson(deleteByQueryResponse, ParsedBulkByScrollResponse::fromXContent);
     }
 }

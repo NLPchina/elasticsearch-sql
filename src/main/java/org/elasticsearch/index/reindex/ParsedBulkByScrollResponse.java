@@ -27,20 +27,20 @@ import static org.elasticsearch.common.xcontent.XContentParserUtils.ensureExpect
 public class ParsedBulkByScrollResponse {
 
     @SuppressWarnings("unchecked")
-    private static final ObjectParser<BulkByScrollResponseBuilder, Void> PARSER = new ObjectParser<>(
+    private static final ObjectParser<BulkByPaginatedSearchResponseBuilder, Void> PARSER = new ObjectParser<>(
             "bulk_by_scroll_response",
             true,
-            BulkByScrollResponseBuilder::new
+            BulkByPaginatedSearchResponseBuilder::new
     );
     static {
-        PARSER.declareLong(BulkByScrollResponseBuilder::setTook, new ParseField(BulkByScrollResponse.TOOK_FIELD));
-        PARSER.declareBoolean(BulkByScrollResponseBuilder::setTimedOut, new ParseField(BulkByScrollResponse.TIMED_OUT_FIELD));
-        PARSER.declareObjectArray(BulkByScrollResponseBuilder::setFailures, (p, c) -> parseFailure(p), new ParseField(BulkByScrollResponse.FAILURES_FIELD));
+        PARSER.declareLong(BulkByPaginatedSearchResponseBuilder::setTook, new ParseField(BulkByPaginatedSearchResponse.TOOK_FIELD));
+        PARSER.declareBoolean(BulkByPaginatedSearchResponseBuilder::setTimedOut, new ParseField(BulkByPaginatedSearchResponse.TIMED_OUT_FIELD));
+        PARSER.declareObjectArray(BulkByPaginatedSearchResponseBuilder::setFailures, (p, c) -> parseFailure(p), new ParseField(BulkByPaginatedSearchResponse.FAILURES_FIELD));
         // since the result of BulkByScrollResponse.Status are mixed we also parse that in this
         ParsedBulkByScrollTask.ParsedStatus.declareFields(PARSER);
     }
 
-    public static BulkByScrollResponse fromXContent(XContentParser parser) {
+    public static BulkByPaginatedSearchResponse fromXContent(XContentParser parser) {
         return PARSER.apply(parser, null).buildResponse();
     }
 
