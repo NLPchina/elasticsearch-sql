@@ -17,8 +17,8 @@ Elasticsearch-SQL
 
 **6.8.23** [![6.8.23 Build Status](https://travis-ci.com/NLPchina/elasticsearch-sql.svg?branch=elastic6.8.23)](https://travis-ci.com/github/NLPchina/elasticsearch-sql)
 **7.17.28** [![7.17.28 Build Status](https://travis-ci.com/NLPchina/elasticsearch-sql.svg?branch=elastic7.17.28)](https://travis-ci.com/github/NLPchina/elasticsearch-sql)
-**8.19.15** [![8.19.15 Build Status](https://github.com/NLPchina/elasticsearch-sql/actions/workflows/actions.yml/badge.svg?branch=elastic8.19.15)](https://github.com/NLPchina/elasticsearch-sql/actions/workflows/actions.yml)
-**9.3.4** [![9.3.4 Build Status](https://github.com/NLPchina/elasticsearch-sql/actions/workflows/actions.yml/badge.svg?branch=elastic9.3.4)](https://github.com/NLPchina/elasticsearch-sql/actions/workflows/actions.yml)
+**8.19.26** [![8.19.26 Build Status](https://github.com/NLPchina/elasticsearch-sql/actions/workflows/actions.yml/badge.svg?branch=elastic8.19.26)](https://github.com/NLPchina/elasticsearch-sql/actions/workflows/actions.yml)
+**9.5.7** [![9.5.7 Build Status](https://github.com/NLPchina/elasticsearch-sql/actions/workflows/actions.yml/badge.svg?branch=elastic9.5.7)](https://github.com/NLPchina/elasticsearch-sql/actions/workflows/actions.yml)
 **master** [![master Build Status](https://github.com/NLPchina/elasticsearch-sql/actions/workflows/actions.yml/badge.svg?branch=master)](https://github.com/NLPchina/elasticsearch-sql/actions/workflows/actions.yml)
 
 Query elasticsearch using familiar SQL syntax.
@@ -300,6 +300,17 @@ Versions
 | 8.19.13               | 8.19.13.0      |                                |elastic8.19.13|
 | 8.19.14               | 8.19.14.0      |                                |elastic8.19.14|
 | 8.19.15               | 8.19.15.0      |                                |elastic8.19.15|
+| 8.19.16               | 8.19.16.0      |                                |elastic8.19.16|
+| 8.19.17               | 8.19.17.0      |                                |elastic8.19.17|
+| 8.19.18               | 8.19.18.0      |                                |elastic8.19.18|
+| 8.19.19               | 8.19.19.0      |                                |elastic8.19.19|
+| 8.19.20               | 8.19.20.0      |                                |elastic8.19.20|
+| 8.19.21               | 8.19.21.0      |                                |elastic8.19.21|
+| 8.19.22               | 8.19.22.0      |                                |elastic8.19.22|
+| 8.19.23               | 8.19.23.0      |                                |elastic8.19.23|
+| 8.19.24               | 8.19.24.0      |                                |elastic8.19.24|
+| 8.19.25               | 8.19.25.0      |                                |elastic8.19.25|
+| 8.19.26               | 8.19.26.0      |                                |elastic8.19.26|
 | 9.0.0                 | 9.0.0.0        |                                | elastic9.0.0 |
 | 9.0.1                 | 9.0.1.0        |                                | elastic9.0.1 |
 | 9.0.2                 | 9.0.2.0        |                                | elastic9.0.2 |
@@ -324,6 +335,29 @@ Versions
 | 9.3.2                 | 9.3.2.0        |                                | elastic9.3.2 |
 | 9.3.3                 | 9.3.3.0        |                                | elastic9.3.3 |
 | 9.3.4                 | 9.3.4.0        |                                | elastic9.3.4 |
+| 9.3.5                 | 9.3.5.0        |                                | elastic9.3.5 |
+| 9.3.6                 | 9.3.6.0        |                                | elastic9.3.6 |
+| 9.3.7                 | 9.3.7.0        |                                | elastic9.3.7 |
+| 9.3.8                 | 9.3.8.0        |                                | elastic9.3.8 |
+| 9.4.0                 | 9.4.0.0        |                                | elastic9.4.0 |
+| 9.4.1                 | 9.4.1.0        |                                | elastic9.4.1 |
+| 9.4.2                 | 9.4.2.0        |                                | elastic9.4.2 |
+| 9.4.3                 | 9.4.3.0        |                                | elastic9.4.3 |
+| 9.4.4                 | 9.4.4.0        |                                | elastic9.4.4 |
+| 9.4.5                 | 9.4.5.0        |                                | elastic9.4.5 |
+| 9.4.6                 | 9.4.6.0        |                                | elastic9.4.6 |
+| 9.4.7                 | 9.4.7.0        |                                | elastic9.4.7 |
+| 9.4.8                 | 9.4.8.0        |                                | elastic9.4.8 |
+| 9.4.9                 | 9.4.9.0        |                                | elastic9.4.9 |
+| 9.4.10                | 9.4.10.0       |                                | elastic9.4.10|
+| 9.5.0                 | 9.5.0.0        |                                | elastic9.5.0 |
+| 9.5.1                 | 9.5.1.0        |                                | elastic9.5.1 |
+| 9.5.2                 | 9.5.2.0        |                                | elastic9.5.2 |
+| 9.5.3                 | 9.5.3.0        |                                | elastic9.5.3 |
+| 9.5.4                 | 9.5.4.0        |                                | elastic9.5.4 |
+| 9.5.5                 | 9.5.5.0        |                                | elastic9.5.5 |
+| 9.5.6                 | 9.5.6.0        |                                | elastic9.5.6 |
+| 9.5.7                 | 9.5.7.0        |                                | elastic9.5.7 |
 
 ### Elasticsearch 1.x
 ````
@@ -1593,6 +1627,61 @@ Versions
 ./bin/elasticsearch-plugin install https://github.com/NLPchina/elasticsearch-sql/releases/download/v8.19.15/elasticsearch-sql-8.19.15.0.zip
 ````
 
+### Elasticsearch 8.19.16
+````
+./bin/elasticsearch-plugin install https://github.com/NLPchina/elasticsearch-sql/releases/download/v8.19.16/elasticsearch-sql-8.19.16.0.zip
+````
+
+### Elasticsearch 8.19.17
+````
+./bin/elasticsearch-plugin install https://github.com/NLPchina/elasticsearch-sql/releases/download/v8.19.17/elasticsearch-sql-8.19.17.0.zip
+````
+
+### Elasticsearch 8.19.18
+````
+./bin/elasticsearch-plugin install https://github.com/NLPchina/elasticsearch-sql/releases/download/v8.19.18/elasticsearch-sql-8.19.18.0.zip
+````
+
+### Elasticsearch 8.19.19
+````
+./bin/elasticsearch-plugin install https://github.com/NLPchina/elasticsearch-sql/releases/download/v8.19.19/elasticsearch-sql-8.19.19.0.zip
+````
+
+### Elasticsearch 8.19.20
+````
+./bin/elasticsearch-plugin install https://github.com/NLPchina/elasticsearch-sql/releases/download/v8.19.20/elasticsearch-sql-8.19.20.0.zip
+````
+
+### Elasticsearch 8.19.21
+````
+./bin/elasticsearch-plugin install https://github.com/NLPchina/elasticsearch-sql/releases/download/v8.19.21/elasticsearch-sql-8.19.21.0.zip
+````
+
+### Elasticsearch 8.19.22
+````
+./bin/elasticsearch-plugin install https://github.com/NLPchina/elasticsearch-sql/releases/download/v8.19.22/elasticsearch-sql-8.19.22.0.zip
+````
+
+### Elasticsearch 8.19.23
+````
+./bin/elasticsearch-plugin install https://github.com/NLPchina/elasticsearch-sql/releases/download/v8.19.23/elasticsearch-sql-8.19.23.0.zip
+````
+
+### Elasticsearch 8.19.24
+````
+./bin/elasticsearch-plugin install https://github.com/NLPchina/elasticsearch-sql/releases/download/v8.19.24/elasticsearch-sql-8.19.24.0.zip
+````
+
+### Elasticsearch 8.19.25
+````
+./bin/elasticsearch-plugin install https://github.com/NLPchina/elasticsearch-sql/releases/download/v8.19.25/elasticsearch-sql-8.19.25.0.zip
+````
+
+### Elasticsearch 8.19.26
+````
+./bin/elasticsearch-plugin install https://github.com/NLPchina/elasticsearch-sql/releases/download/v8.19.26/elasticsearch-sql-8.19.26.0.zip
+````
+
 ### Elasticsearch 9.0.0
 ````
 ./bin/elasticsearch-plugin install https://github.com/NLPchina/elasticsearch-sql/releases/download/v9.0.0/elasticsearch-sql-9.0.0.0.zip
@@ -1711,6 +1800,121 @@ Versions
 ### Elasticsearch 9.3.4
 ````
 ./bin/elasticsearch-plugin install https://github.com/NLPchina/elasticsearch-sql/releases/download/v9.3.4/elasticsearch-sql-9.3.4.0.zip
+````
+
+### Elasticsearch 9.3.5
+````
+./bin/elasticsearch-plugin install https://github.com/NLPchina/elasticsearch-sql/releases/download/v9.3.5/elasticsearch-sql-9.3.5.0.zip
+````
+
+### Elasticsearch 9.3.6
+````
+./bin/elasticsearch-plugin install https://github.com/NLPchina/elasticsearch-sql/releases/download/v9.3.6/elasticsearch-sql-9.3.6.0.zip
+````
+
+### Elasticsearch 9.3.7
+````
+./bin/elasticsearch-plugin install https://github.com/NLPchina/elasticsearch-sql/releases/download/v9.3.7/elasticsearch-sql-9.3.7.0.zip
+````
+
+### Elasticsearch 9.3.8
+````
+./bin/elasticsearch-plugin install https://github.com/NLPchina/elasticsearch-sql/releases/download/v9.3.8/elasticsearch-sql-9.3.8.0.zip
+````
+
+### Elasticsearch 9.4.0
+````
+./bin/elasticsearch-plugin install https://github.com/NLPchina/elasticsearch-sql/releases/download/v9.4.0/elasticsearch-sql-9.4.0.0.zip
+````
+
+### Elasticsearch 9.4.1
+````
+./bin/elasticsearch-plugin install https://github.com/NLPchina/elasticsearch-sql/releases/download/v9.4.1/elasticsearch-sql-9.4.1.0.zip
+````
+
+### Elasticsearch 9.4.2
+````
+./bin/elasticsearch-plugin install https://github.com/NLPchina/elasticsearch-sql/releases/download/v9.4.2/elasticsearch-sql-9.4.2.0.zip
+````
+
+### Elasticsearch 9.4.3
+````
+./bin/elasticsearch-plugin install https://github.com/NLPchina/elasticsearch-sql/releases/download/v9.4.3/elasticsearch-sql-9.4.3.0.zip
+````
+
+### Elasticsearch 9.4.4
+````
+./bin/elasticsearch-plugin install https://github.com/NLPchina/elasticsearch-sql/releases/download/v9.4.4/elasticsearch-sql-9.4.4.0.zip
+````
+
+### Elasticsearch 9.4.5
+````
+./bin/elasticsearch-plugin install https://github.com/NLPchina/elasticsearch-sql/releases/download/v9.4.5/elasticsearch-sql-9.4.5.0.zip
+````
+
+### Elasticsearch 9.4.6
+````
+./bin/elasticsearch-plugin install https://github.com/NLPchina/elasticsearch-sql/releases/download/v9.4.6/elasticsearch-sql-9.4.6.0.zip
+````
+
+### Elasticsearch 9.4.7
+````
+./bin/elasticsearch-plugin install https://github.com/NLPchina/elasticsearch-sql/releases/download/v9.4.7/elasticsearch-sql-9.4.7.0.zip
+````
+
+### Elasticsearch 9.4.8
+````
+./bin/elasticsearch-plugin install https://github.com/NLPchina/elasticsearch-sql/releases/download/v9.4.8/elasticsearch-sql-9.4.8.0.zip
+````
+
+### Elasticsearch 9.4.9
+````
+./bin/elasticsearch-plugin install https://github.com/NLPchina/elasticsearch-sql/releases/download/v9.4.9/elasticsearch-sql-9.4.9.0.zip
+````
+
+### Elasticsearch 9.4.10
+````
+./bin/elasticsearch-plugin install https://github.com/NLPchina/elasticsearch-sql/releases/download/v9.4.10/elasticsearch-sql-9.4.10.0.zip
+````
+
+### Elasticsearch 9.5.0
+````
+./bin/elasticsearch-plugin install https://github.com/NLPchina/elasticsearch-sql/releases/download/v9.5.0/elasticsearch-sql-9.5.0.0.zip
+````
+
+### Elasticsearch 9.5.1
+````
+./bin/elasticsearch-plugin install https://github.com/NLPchina/elasticsearch-sql/releases/download/v9.5.1/elasticsearch-sql-9.5.1.0.zip
+````
+
+### Elasticsearch 9.5.2
+````
+./bin/elasticsearch-plugin install https://github.com/NLPchina/elasticsearch-sql/releases/download/v9.5.2/elasticsearch-sql-9.5.2.0.zip
+````
+
+### Elasticsearch 9.5.3
+````
+./bin/elasticsearch-plugin install https://github.com/NLPchina/elasticsearch-sql/releases/download/v9.5.3/elasticsearch-sql-9.5.3.0.zip
+````
+
+### Elasticsearch 9.5.4
+````
+./bin/elasticsearch-plugin install https://github.com/NLPchina/elasticsearch-sql/releases/download/v9.5.4/elasticsearch-sql-9.5.4.0.zip
+````
+
+### Elasticsearch 9.5.5
+````
+./bin/elasticsearch-plugin install https://github.com/NLPchina/elasticsearch-sql/releases/download/v9.5.5/elasticsearch-sql-9.5.5.0.zip
+````
+
+### Elasticsearch 9.5.6
+````
+./bin/elasticsearch-plugin install https://github.com/NLPchina/elasticsearch-sql/releases/download/v9.5.6/elasticsearch-sql-9.5.6.0.zip
+````
+
+### Elasticsearch 9.5.7
+````
+./bin/elasticsearch-plugin install https://github.com/NLPchina/elasticsearch-sql/releases/download/v9.5.7/elasticsearch-sql-9.5.7.0.zip
 ````
 
 After doing this, you need to restart the Elasticsearch server. Otherwise you may get errors like `Invalid index name [sql], must not start with '']; ","status":400}`.
