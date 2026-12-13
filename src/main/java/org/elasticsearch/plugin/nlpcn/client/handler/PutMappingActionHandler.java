@@ -43,7 +43,7 @@ public class PutMappingActionHandler extends ActionHandler<org.elasticsearch.act
     protected PutMappingRequest convertRequest(org.elasticsearch.action.admin.indices.mapping.put.PutMappingRequest putMappingRequest) throws IOException {
         PutMappingRequest.Builder builder = new PutMappingRequest.Builder();
         if (Strings.hasLength(putMappingRequest.source())) {
-            try (Reader reader = new StringReader(putMappingRequest.source());
+            try (Reader reader = new StringReader(putMappingRequest.source().utf8ToString());
                  JsonParser parser = this.jsonpMapper.jsonProvider().createParser(reader)) {
                 builder.withJson(parser, this.jsonpMapper);
             }

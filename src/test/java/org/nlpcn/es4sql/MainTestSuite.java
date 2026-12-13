@@ -192,7 +192,7 @@ public class MainTestSuite {
                 "}\n" +
                 "}"+
                 "} }";
-        client.admin().indices().preparePutMapping(TEST_INDEX_GAME_OF_THRONES).setSource(dataMapping, XContentType.JSON).execute().actionGet();
+        client.admin().indices().preparePutMapping(TEST_INDEX_GAME_OF_THRONES).setSource(dataMapping).execute().actionGet();
     }
 
     private static void prepareDogsIndex() {
@@ -204,7 +204,7 @@ public class MainTestSuite {
                 "          }"+
                 "       }"+
                 "   }";
-        client.admin().indices().preparePutMapping(TEST_INDEX_DOG).setSource(dataMapping, XContentType.JSON).execute().actionGet();
+        client.admin().indices().preparePutMapping(TEST_INDEX_DOG).setSource(dataMapping).execute().actionGet();
     }
 
     private static void prepareAccountsIndex() {
@@ -230,7 +230,7 @@ public class MainTestSuite {
                 "          }" +
                 "       }"+
                 "   }";
-        client.admin().indices().preparePutMapping(TEST_INDEX_ACCOUNT).setSource(dataMapping, XContentType.JSON).execute().actionGet();
+        client.admin().indices().preparePutMapping(TEST_INDEX_ACCOUNT).setSource(dataMapping).execute().actionGet();
     }
 
     private static void preparePhrasesIndex() {
@@ -242,7 +242,7 @@ public class MainTestSuite {
                 "          }" +
                 "       }"+
                 "   }";
-        client.admin().indices().preparePutMapping(TEST_INDEX_PHRASE).setSource(dataMapping, XContentType.JSON).execute().actionGet();
+        client.admin().indices().preparePutMapping(TEST_INDEX_PHRASE).setSource(dataMapping).execute().actionGet();
     }
 
     private static void prepareNestedTypeIndex() {
@@ -288,7 +288,7 @@ public class MainTestSuite {
                     "      }\n" +
                     "    }";
 
-            client.admin().indices().preparePutMapping(TEST_INDEX_NESTED_TYPE).setSource(dataMapping, XContentType.JSON).execute().actionGet();
+            client.admin().indices().preparePutMapping(TEST_INDEX_NESTED_TYPE).setSource(dataMapping).execute().actionGet();
     }
 
     private static void prepareJoinTypeIndex() {
@@ -317,7 +317,7 @@ public class MainTestSuite {
                 "      }\n" +
                 "    }\n" +
                 "  }\n";
-        client.admin().indices().preparePutMapping(TEST_INDEX_JOIN_TYPE).setSource(dataMapping, XContentType.JSON).execute().actionGet();
+        client.admin().indices().preparePutMapping(TEST_INDEX_JOIN_TYPE).setSource(dataMapping).execute().actionGet();
     }
 
     @AfterClass
@@ -391,7 +391,7 @@ public class MainTestSuite {
                 "\t\t}\n" +
                 "\t}\n";
 
-        client.admin().indices().preparePutMapping(index).setSource(dataMapping, XContentType.JSON).execute().actionGet();
+        client.admin().indices().preparePutMapping(index).setSource(dataMapping).execute().actionGet();
     }
 
     public static void prepareOdbcIndex(){
@@ -407,7 +407,7 @@ public class MainTestSuite {
                 "\t\t}\n" +
                 "\t}\n";
 
-        client.admin().indices().preparePutMapping(TEST_INDEX_ODBC).setSource(dataMapping, XContentType.JSON).execute().actionGet();
+        client.admin().indices().preparePutMapping(TEST_INDEX_ODBC).setSource(dataMapping).execute().actionGet();
     }
 
 	public static SearchDao getSearchDao() {
