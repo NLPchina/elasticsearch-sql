@@ -18,7 +18,7 @@ Elasticsearch-SQL
 **6.8.23** [![6.8.23 Build Status](https://travis-ci.com/NLPchina/elasticsearch-sql.svg?branch=elastic6.8.23)](https://travis-ci.com/github/NLPchina/elasticsearch-sql)
 **7.17.28** [![7.17.28 Build Status](https://travis-ci.com/NLPchina/elasticsearch-sql.svg?branch=elastic7.17.28)](https://travis-ci.com/github/NLPchina/elasticsearch-sql)
 **8.19.26** [![8.19.26 Build Status](https://github.com/NLPchina/elasticsearch-sql/actions/workflows/actions.yml/badge.svg?branch=elastic8.19.26)](https://github.com/NLPchina/elasticsearch-sql/actions/workflows/actions.yml)
-**9.5.7** [![9.5.7 Build Status](https://github.com/NLPchina/elasticsearch-sql/actions/workflows/actions.yml/badge.svg?branch=elastic9.5.7)](https://github.com/NLPchina/elasticsearch-sql/actions/workflows/actions.yml)
+**9.6.0** [![9.6.0 Build Status](https://github.com/NLPchina/elasticsearch-sql/actions/workflows/actions.yml/badge.svg?branch=elastic9.6.0)](https://github.com/NLPchina/elasticsearch-sql/actions/workflows/actions.yml)
 **master** [![master Build Status](https://github.com/NLPchina/elasticsearch-sql/actions/workflows/actions.yml/badge.svg?branch=master)](https://github.com/NLPchina/elasticsearch-sql/actions/workflows/actions.yml)
 
 Query elasticsearch using familiar SQL syntax.
@@ -358,6 +358,7 @@ Versions
 | 9.5.5                 | 9.5.5.0        |                                | elastic9.5.5 |
 | 9.5.6                 | 9.5.6.0        |                                | elastic9.5.6 |
 | 9.5.7                 | 9.5.7.0        |                                | elastic9.5.7 |
+| 9.6.0                 | 9.6.0.0        |                                | elastic9.6.0 |
 
 ### Elasticsearch 1.x
 ````
@@ -1915,6 +1916,11 @@ Versions
 ### Elasticsearch 9.5.7
 ````
 ./bin/elasticsearch-plugin install https://github.com/NLPchina/elasticsearch-sql/releases/download/v9.5.7/elasticsearch-sql-9.5.7.0.zip
+````
+
+### Elasticsearch 9.6.0
+````
+./bin/elasticsearch-plugin install https://github.com/NLPchina/elasticsearch-sql/releases/download/v9.6.0/elasticsearch-sql-9.6.0.0.zip
 ````
 
 After doing this, you need to restart the Elasticsearch server. Otherwise you may get errors like `Invalid index name [sql], must not start with '']; ","status":400}`.
